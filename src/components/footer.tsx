@@ -28,15 +28,16 @@ const footerLinks = {
   Company: [
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
-    { label: "Privacy Policy", href: "/privacy" }, // Yeh line naye add ki hai
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms and Disclaimer", href: "/terms" },
   ],
 };
 
 const socialLinks = [
   {
     label: "LinkedIn",
-    // href: "https://www.linkedin.com/in/anwar-zeb-khan-bangash-2a6b92376",
-    icon: LinkedinIcon, // 2. Updated to use the custom SVG component
+    href: "https://www.linkedin.com/in/anwar-zeb-khan-bangash-2a6b92376",
+    icon: LinkedinIcon,
   },
   {
     label: "Email",
@@ -53,7 +54,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div className="col-span-2">
-                       <Link href="/" className="text-xl font-bold tracking-tight">
+            <Link href="/" className="text-xl font-bold tracking-tight">
               AlexxTech
             </Link>
             <p className="mt-3 max-w-sm text-sm text-gray-600 dark:text-gray-400">
@@ -102,7 +103,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-gray-200 pt-6 text-sm text-gray-500 dark:border-gray-800 dark:text-gray-400">
-                  © {year} AlexxTech. All rights reserved.
+          © {year} AlexxTech. All rights reserved.
         </div>
       </div>
     </footer>

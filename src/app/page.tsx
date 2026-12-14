@@ -26,7 +26,15 @@ const categories = [
 export default async function Home() {
   const posts = await getAllPostsMeta();
   const featuredPosts = posts.slice(0, 3);
-  const latestPosts = posts.slice(0, 6);
+  // Latest shows the next articles, so the same posts are not shown twice.
+  const latestPosts = posts.slice(3, 9);
+  // Only show categories that actually have articles.
+  const visibleCategories = categories
+    .map((category) => ({
+      ...category,
+      count: posts.filter((p) => p.category === category.slug).length,
+    }))
+    .filter((category) => category.count > 0);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -86,27 +94,24 @@ export default async function Home() {
       )}
 
       {/* Categories */}
-      <section className="py-12">
-        <h2 className="mb-8 text-2xl font-bold text-gray-900 dark:text-white">
-          Browse by Category
-        </h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
-          {categories.map((category) => {
-            // Yahan ab hum 'name' ke bajaye 'slug' ko match kar rahe hain
-            const count = posts.filter(
-              (p) => p.category === category.slug
-            ).length;
-            return (
+      {visibleCategories.length > 0 && (
+        <section className="py-12">
+          <h2 className="mb-8 text-2xl font-bold text-gray-900 dark:text-white">
+            Browse by Category
+          </h2>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
+            {visibleCategories.map((category) => (
               <CategoryCard
                 key={category.slug}
                 name={category.name}
-                count={count}
+                slug={category.slug}
+                count={category.count}
                 icon={category.icon}
               />
-            );
-          })}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Latest Articles */}
       {latestPosts.length > 0 && (
