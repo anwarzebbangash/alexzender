@@ -10,9 +10,9 @@ interface ShareButtonsProps {
 
 export function ShareButtons({ title, slug }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
-    const url = `https://tech-blog-two-blue.vercel.app/blog/${slug}`;
+  const url = `https://www.alexxtech.com/blog/${slug}`;
 
-    const shareLinks = [
+  const shareLinks = [
     {
       label: "X (Twitter)",
       icon: Share2,

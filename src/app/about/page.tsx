@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Sparkles, Code2, Users, Target } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "About AlexxTech — practical tutorials on AI tools, web development, JavaScript, Next.js, Node.js and SaaS for beginners and intermediate developers.",
+};
 
 const values = [
   {
@@ -32,7 +40,7 @@ export default function AboutPage() {
     <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <div className="mb-12 text-center">
         <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
-          About TechBlog
+          About AlexxTech
         </h1>
         <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
           Practical tutorials on AI tools, web development, JavaScript,
@@ -43,15 +51,28 @@ export default function AboutPage() {
 
       <div className="mb-16 space-y-4 text-gray-700 dark:text-gray-300">
         <p>
-          TechBlog was created to help developers learn modern software
-          development through clear, practical, and up-to-date tutorials.
-          Whether you&apos;re just starting out or looking to sharpen your
-          skills, our goal is to make complex topics approachable.
+          AlexxTech helps beginners and intermediate developers learn modern
+          software development through practical, step-by-step tutorials.
         </p>
         <p>
-          We focus on the tools and technologies developers use every day —
-          AI-powered development, full-stack JavaScript, backend
-          architecture, and building real SaaS products.
+          We write about AI tools, JavaScript, Next.js, Node.js, and building
+          real web applications and SaaS products. Every tutorial focuses on
+          clear explanations, working code, and the common errors you may face
+          — and how to fix them.
+        </p>
+        <p>
+          Our goal is simple: help you build real projects with confidence, one
+          tutorial at a time.
+        </p>
+        <p>
+          Have a question or a topic request?{" "}
+          <Link
+            href="/contact"
+            className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Contact us through our Contact page
+          </Link>
+          .
         </p>
       </div>
 

@@ -1,11 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getAllPostsMeta, getPostsByCategory } from "@/lib/posts";
+import { categoryName, categoryDescription } from "@/lib/categories";
 import { BlogCard } from "@/components/blog-card";
 export const revalidate = 0;
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: CategoryPageProps): Promise<Metadata> {
+  const { category } = await params;
+  return {
+    title: categoryName(category),
+    description:
+      categoryDescription(category) ||
+      `AlexxTech articles in ${categoryName(category)}.`,
+  };
 }
 
 export async function generateStaticParams() {
@@ -33,6 +47,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const posts = actualCategoryName
     ? await getPostsByCategory(actualCategoryName)
     : [];
+  const displayName = categoryName(actualCategoryName || category);
+  const description = categoryDescription(actualCategoryName || category);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -46,8 +62,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       <div className="mb-10">
         <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
-          {actualCategoryName || "Category"}
+          {displayName}
         </h1>
+        {description && (
+          <p className="mt-3 text-gray-600 dark:text-gray-400">{description}</p>
+        )}
         <p className="mt-3 text-gray-600 dark:text-gray-400">
           {posts.length} {posts.length === 1 ? "article" : "articles"} in this
           category.

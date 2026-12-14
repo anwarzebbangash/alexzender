@@ -3,14 +3,15 @@ import { LucideIcon } from "lucide-react";
 
 interface CategoryCardProps {
   name: string;
+  slug: string;
   count: number;
   icon: LucideIcon;
 }
 
-export function CategoryCard({ name, count, icon: Icon }: CategoryCardProps) {
+export function CategoryCard({ name, slug, count, icon: Icon }: CategoryCardProps) {
   return (
     <Link
-      href={`/categories/${name.toLowerCase().replace(/\s+/g, "-")}`}
+      href={`/categories/${slug}`}
       className="group flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-6 text-center transition-all hover:border-blue-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-950 dark:hover:border-blue-900"
     >
       <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-400 dark:group-hover:bg-blue-900">

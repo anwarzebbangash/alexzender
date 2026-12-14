@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Sparkles,
@@ -11,9 +12,22 @@ import {
   LucideIcon,
 } from "lucide-react";
 import { getAllPostsMeta } from "@/lib/posts";
+import { categoryName } from "@/lib/categories";
+
+export const metadata: Metadata = {
+  title: "Categories",
+  description: "Browse AlexxTech tutorials by category: AI & ML, Frontend, Backend and more.",
+};
+
 export const revalidate = 0;
 
 const categoryIcons: Record<string, LucideIcon> = {
+  "ai-ml": Sparkles,
+  frontend: Code2,
+  backend: Server,
+  devops: Rocket,
+  database: Layers,
+  other: Braces,
   "AI Tools": Sparkles,
   "Web Development": Code2,
   JavaScript: Braces,
@@ -34,7 +48,7 @@ export default async function CategoriesPage() {
   }, {});
 
   const categories = Object.entries(categoryCounts).sort((a, b) =>
-    a[0].localeCompare(b[0])
+    categoryName(a[0]).localeCompare(categoryName(b[0]))
   );
 
   return (
@@ -49,13 +63,12 @@ export default async function CategoriesPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-        {categories.map(([name, count]) => {
-          const Icon = categoryIcons[name] || Zap;
-          const slug = name.toLowerCase().replace(/\s+/g, "-");
+        {categories.map(([slug, count]) => {
+          const Icon = categoryIcons[slug] || Zap;
 
           return (
             <Link
-              key={name}
+              key={slug}
               href={`/categories/${slug}`}
               className="group flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-6 text-center transition-all hover:border-blue-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-950 dark:hover:border-blue-900"
             >
@@ -64,7 +77,7 @@ export default async function CategoriesPage() {
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900 dark:text-white">
-                  {name}
+                  {categoryName(slug)}
                 </h3>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
                   {count} {count === 1 ? "article" : "articles"}

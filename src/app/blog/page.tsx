@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import { getAllPostsMeta } from "@/lib/posts";
 import { BlogListing } from "@/components/blog-listing";
+
+export const metadata: Metadata = {
+  title: "All Articles",
+  description:
+    "All AlexxTech tutorials on AI tools, web development, JavaScript, Next.js, Node.js and SaaS.",
+};
+
 export const revalidate = 0;
 
 export default async function BlogPage() {

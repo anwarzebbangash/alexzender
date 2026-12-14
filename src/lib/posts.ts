@@ -2,16 +2,37 @@ import { Op } from "sequelize";
 import readingTime from "reading-time";
 import { Article, User } from "@/models";
 
+// Readers should see a name, not the admin login email.
+const AUTHOR_DISPLAY_NAME = "AlexxTech Team";
+
+// Article content is HTML, so strip tags and entities before counting
+// words — otherwise the read time comes out far too low.
+function plainText(html: string): string {
+  return decodeEntities(html.replace(/<[^>]+>/g, " "));
+}
+
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 // Ek Article record ko frontend ke liye "PostMeta" shape mein badalta hai
 function toPostMeta(article: any) {
-  const stats = readingTime(article.content || "");
+  const stats = readingTime(plainText(article.content || ""));
   return {
     slug: article.slug,
     title: article.title,
     description: article.description,
     image: article.featured_image,
     date: article.published_at,
-    author: article.author?.email || "Admin",
+    author: AUTHOR_DISPLAY_NAME,
     category: article.category,
     tags: article.tags || [],
     readingTime: stats.text,
@@ -37,7 +58,7 @@ export async function getAllPostsMeta() {
   try {
     const articles = await Article.findAll({
       where: { published_at: { [Op.ne]: null } },
-     include: [{ model: User, as: "author", attributes: ["email"] }],
+      include: [{ model: User, as: "author", attributes: ["email"] }],
       order: [["published_at", "DESC"]],
     });
     return articles.map(toPostMeta);
@@ -51,19 +72,19 @@ export async function getAllPostsMeta() {
 export async function getPostBySlug(slug: string) {
   const article: any = await Article.findOne({
     where: { slug, published_at: { [Op.ne]: null } },
-   include: [{ model: User, as: "author", attributes: ["email"] }],
+    include: [{ model: User, as: "author", attributes: ["email"] }],
   });
 
   if (!article) throw new Error("Post not found");
 
-  const stats = readingTime(article.content || "");
+  const stats = readingTime(plainText(article.content || ""));
   return {
     slug: article.slug,
     title: article.title,
     description: article.description,
     image: article.featured_image,
     date: article.published_at,
-    author: article.author?.email || "Admin",
+    author: AUTHOR_DISPLAY_NAME,
     category: article.category,
     tags: article.tags || [],
     content: article.content, // Ye already HTML hai (react-quill se aayi)
@@ -104,7 +125,7 @@ export async function getAdjacentPosts(currentSlug: string) {
   };
 }
 
-// Ye 2 functions pure string-processing hain, database se lena-dena nahi — bilkul same rahenge
+// Ye 2 functions pure string-processing hain, database se lena-dena nahi
 export interface Heading {
   id: string;
   text: string;
@@ -118,7 +139,7 @@ export function extractHeadings(htmlContent: string): Heading[] {
 
   while ((match = headingRegex.exec(htmlContent)) !== null) {
     const level = parseInt(match[1]);
-    const text = match[2].replace(/<[^>]+>/g, "");
+    const text = decodeEntities(match[2].replace(/<[^>]+>/g, ""));
     const id = text
       .toLowerCase()
       .replace(/[^\w\s-]/g, "")
@@ -131,7 +152,7 @@ export function extractHeadings(htmlContent: string): Heading[] {
 
 export function addHeadingIds(htmlContent: string): string {
   return htmlContent.replace(/<h([23])>(.*?)<\/h\1>/g, (_match, level, text) => {
-    const cleanText = text.replace(/<[^>]+>/g, "");
+    const cleanText = decodeEntities(text.replace(/<[^>]+>/g, ""));
     const id = cleanText
       .toLowerCase()
       .replace(/[^\w\s-]/g, "")

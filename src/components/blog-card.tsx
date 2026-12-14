@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, Clock } from "lucide-react";
 import { PostMeta } from "@/types/post";
+import { categoryName } from "@/lib/categories";
 
 interface BlogCardProps {
   post: PostMeta;
@@ -31,7 +32,7 @@ export function BlogCard({ post }: BlogCardProps) {
 
       <div className="flex flex-1 flex-col p-5">
         <span className="mb-2 w-fit rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600 dark:bg-blue-950 dark:text-blue-400">
-          {post.category}
+          {categoryName(post.category)}
         </span>
 
         <h3 className="mb-2 text-lg font-semibold text-gray-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
