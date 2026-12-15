@@ -30,7 +30,10 @@ export const metadata: Metadata = {
     "SaaS",
     "programming tutorials",
   ],
-  authors: [{ name: "Abdullah" }],
+  authors: [{ name: "AlexxTech Team" }],
+  verification: {
+    google: "JcVk0dmllgLz3ccge4Wxqm-QRdn15fevB0nIQBwQJz0",
+  },
   openGraph: {
     title: "AlexxTech | AI, Web Development & Software Tutorials",
     description:
